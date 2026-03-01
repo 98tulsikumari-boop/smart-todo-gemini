@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="card p-4 shadow-sm">
+    <form method="post" id="taskForm">
+    {% csrf_token %}
+    <div class="mb-3">
+        <label class="form-label fs-5">Task Name (Type or Speak in any language)</label>
+        <div class="input-group">
+            <input type="hidden" id="task_id" name="task_id">
+            <input type="text" class="form-control border-primary" id="task_name" name="task_name" placeholder="Mujhe Project topic suggest karo">
+
+            <button class="btn btn-dark" type="button" id="micBtn" title="Speak">🎤 Mic</button>
+
+            <button class="btn btn-success fw-bold" type="button" id="aiBtn">✨ Ask AI</button>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label class="form-label fs-5" d-flex justify-content-between>Description
+            <span id="speakerIcon" style="cursor:pointer; display:none;" title="Stop/Play Audio">
+                🔊
+            </span>
+        </label>
+        <textarea class="form-control" id="task_description" name="task_description" rows="20"></textarea>
+    </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100" id="btnRegister">Add to my List</button>
+    </form>
+
+    <div id="ai-loading" class="mt-2 text-center" style="display:none;">
+        <div class="spinner-border text-warning" roll="status"></div>
+    </div>
+    <div id="acknowledge" class="mt-2 text-center fw-bold"></div>
+    
+</div>
+
+<hr>
+<h2 class="text-center"><u><i>Task List</i></u></h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th class="fs-5"><u>Name</u></th>
+            <th class="fs-5"><u>Description</u></th>
+            <th class="fs-5"><u>Edit</u></th>
+            <th class="fs-5"><u>Delete</u></th>
+            <th class="fs-5"><u>Status</u></th>
+        </tr>
+    </thead>
+    <tbody id="taskList">
+        {% include "main/task_rows.html" %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,14 @@
+# Ignore the virtual environment
+myenv/
+venv/
+env/
+
+# Ignore the environment variables (Your API KEY!)
+.env
+
+# Ignore the local database
+db.sqlite3
+
+# Ignore Python cache files
+__pycache__/
+*.pyc
